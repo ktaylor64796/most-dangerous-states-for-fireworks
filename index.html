@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The States With The Highest Firework Risk</title>
+    <script src="https://cdn.plot.ly/plotly-2.24.1.min.js"></script>
+    <style>
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            background-color: #f8f9fa;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        #map-container {
+            width: 100%;
+            max-width: 1000px;
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+        #map {
+            width: 100%;
+            height: 600px;
+        }
+        .footer {
+            margin-top: 20px;
+            font-size: 12px;
+            color: #6c757d;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div id="map-container">
+    <div id="map"></div>
+</div>
+
+<div class="footer">
+    Data source: Provided Backyard Firework Hazard Rankings.
+</div>
+
+<script>
+    // 1. Exact data mapped from your file
+    const statesData = [
+        { code: 'OH', rank: 1, name: 'Ohio' },
+        { code: 'IN', rank: 2, name: 'Indiana' },
+        { code: 'MO', rank: 3, name: 'Missouri' },
+        { code: 'NH', rank: 4, name: 'New Hampshire' },
+        { code: 'KS', rank: 5, name: 'Kansas' },
+        { code: 'NE', rank: 6, name: 'Nebraska' },
+        { code: 'IA', rank: 7, name: 'Iowa' },
+        { code: 'MI', rank: 8, name: 'Michigan' },
+        { code: 'OK', rank: 9, name: 'Oklahoma' },
+        { code: 'AL', rank: 10, name: 'Alabama' },
+        { code: 'SC', rank: 11, name: 'South Carolina' },
+        { code: 'WY', rank: 12, name: 'Wyoming' },
+        { code: 'ME', rank: 13, name: 'Maine' },
+        { code: 'FL', rank: 14, name: 'Florida' },
+        { code: 'WV', rank: 15, name: 'West Virginia' },
+        { code: 'LA', rank: 16, name: 'Louisiana' },
+        { code: 'MS', rank: 17, name: 'Mississippi' },
+        { code: 'TN', rank: 18, name: 'Tennessee' },
+        { code: 'SD', rank: 19, name: 'South Dakota' },
+        { code: 'NM', rank: 20, name: 'New Mexico' },
+        { code: 'MT', rank: 21, name: 'Montana' },
+        { code: 'PA', rank: 22, name: 'Pennsylvania' },
+        { code: 'DE', rank: 23, name: 'Delaware' },
+        { code: 'AR', rank: 24, name: 'Arkansas' },
+        { code: 'ND', rank: 25, name: 'North Dakota' },
+        { code: 'TX', rank: 26, name: 'Texas' },
+        { code: 'KY', rank: 27, name: 'Kentucky' },
+        { code: 'GA', rank: 28, name: 'Georgia' },
+        { code: 'UT', rank: 29, name: 'Utah' },
+        { code: 'NV', rank: 30, name: 'Nevada' },
+        { code: 'WA', rank: 31, name: 'Washington' },
+        { code: 'RI', rank: 32, name: 'Rhode Island' },
+        { code: 'WI', rank: 33, name: 'Wisconsin' },
+        { code: 'MD', rank: 34, name: 'Maryland' },
+        { code: 'IL', rank: 35, name: 'Illinois' },
+        { code: 'CT', rank: 36, name: 'Connecticut' },
+        { code: 'NJ', rank: 37, name: 'New Jersey' },
+        { code: 'VA', rank: 38, name: 'Virginia' },
+        { code: 'CA', rank: 39, name: 'California' },
+        { code: 'AK', rank: 40, name: 'Alaska' },
+        { code: 'VT', rank: 41, name: 'Vermont' },
+        { code: 'NC', code_alt: 'NC', rank: 42, name: 'North Carolina' },
+        { code: 'CO', rank: 43, name: 'Colorado' },
+        { code: 'OR', rank: 44, name: 'Oregon' },
+        { code: 'NY', rank: 45, name: 'New York' },
+        { code: 'AZ', rank: 46, name: 'Arizona' },
+        { code: 'MN', rank: 47, name: 'Minnesota' },
+        { code: 'HI', rank: 48, name: 'Hawaii' },
+        { code: 'DC', rank: 49, name: 'District of Columbia' },
+        { code: 'MA', rank: 50, name: 'Massachusetts' }
+    ];
+
+    // 2. Prepare arrays for Plotly mapping
+    const locations = statesData.map(d => d.code);
+    const ranks = statesData.map(d => d.rank);
+    const textLabels = statesData.map(d => `${d.name}<br>Rank: #${d.rank}`);
+
+    // 3. Define the Plotly visualization configuration
+    const data = [{
+        type: 'choropleth',
+        locationmode: 'USA-states',
+        locations: locations,
+        z: ranks,
+        text: textLabels,
+        hoverinfo: 'text',
+        // Red (Highest Risk/Rank 1) -> White -> Blue (Lowest Risk/Rank 50)
+        colorscale: [
+            [0.0, '#b30000'], // Deep Red
+            [0.5, '#ffffff'], // Pure White
+            [1.0, '#002868']  // Deep Blue
+        ],
+        colorbar: {
+            title: '',
+            tickvals: [1, 50],
+            ticktext: ['Highest Risk', 'Lowest Risk'],
+            thickness: 20,
+            len: 0.8
+        },
+        marker: {
+            line: {
+                color: '#d1d1d1',
+                width: 1
+            }
+        }
+    }];
+
+    // Add state abbreviation text directly on top of the map for clean aesthetics
+    const annotations = statesData.map(d => {
+        // Simple positioning helper (Plotly handles standard US state centers natively via coordinates if needed, 
+        // but it is cleaner to let Plotly draw labels or rely on clear hovering/tooltips for flawless layouts)
+        return null; 
+    }).filter(a => a !== null);
+
+    const layout = {
+        title: {
+            text: 'THE STATES WITH THE HIGHEST FIREWORK RISK',
+            font: {
+                size: 24,
+                weight: 'bold',
+                family: 'Arial, sans-serif'
+            },
+            y: 0.95
+        },
+        geo: {
+            scope: 'usa',
+            projection: {
+                type: 'albers usa'
+            },
+            lakecolor: '#ffffff',
+            showlakes: true
+        },
+        margin: { top: 60, bottom: 20, left: 20, right: 20 },
+        padding: 0
+    };
+
+    // 4. Render the interactive chart
+    Plotly.newPlot('map', data, layout, { responsive: true, displayModeBar: false });
+</script>
+
+</body>
+</html>

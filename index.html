@@ -25,10 +25,10 @@
         }
         #map {
             width: 100%;
-            height: 600px;
+            height: 650px;
         }
         .footer {
-            margin-top: 20px;
+            margin-top: 10px;
             font-size: 12px;
             color: #6c757d;
             text-align: center;
@@ -46,85 +46,90 @@
 </div>
 
 <script>
-    // 1. Exact data mapped from your file
+    // Exact data mapped from your file with approximate center coordinates for placing static text ranks
     const statesData = [
-        { code: 'OH', rank: 1, name: 'Ohio' },
-        { code: 'IN', rank: 2, name: 'Indiana' },
-        { code: 'MO', rank: 3, name: 'Missouri' },
-        { code: 'NH', rank: 4, name: 'New Hampshire' },
-        { code: 'KS', rank: 5, name: 'Kansas' },
-        { code: 'NE', rank: 6, name: 'Nebraska' },
-        { code: 'IA', rank: 7, name: 'Iowa' },
-        { code: 'MI', rank: 8, name: 'Michigan' },
-        { code: 'OK', rank: 9, name: 'Oklahoma' },
-        { code: 'AL', rank: 10, name: 'Alabama' },
-        { code: 'SC', rank: 11, name: 'South Carolina' },
-        { code: 'WY', rank: 12, name: 'Wyoming' },
-        { code: 'ME', rank: 13, name: 'Maine' },
-        { code: 'FL', rank: 14, name: 'Florida' },
-        { code: 'WV', rank: 15, name: 'West Virginia' },
-        { code: 'LA', rank: 16, name: 'Louisiana' },
-        { code: 'MS', rank: 17, name: 'Mississippi' },
-        { code: 'TN', rank: 18, name: 'Tennessee' },
-        { code: 'SD', rank: 19, name: 'South Dakota' },
-        { code: 'NM', rank: 20, name: 'New Mexico' },
-        { code: 'MT', rank: 21, name: 'Montana' },
-        { code: 'PA', rank: 22, name: 'Pennsylvania' },
-        { code: 'DE', rank: 23, name: 'Delaware' },
-        { code: 'AR', rank: 24, name: 'Arkansas' },
-        { code: 'ND', rank: 25, name: 'North Dakota' },
-        { code: 'TX', rank: 26, name: 'Texas' },
-        { code: 'KY', rank: 27, name: 'Kentucky' },
-        { code: 'GA', rank: 28, name: 'Georgia' },
-        { code: 'UT', rank: 29, name: 'Utah' },
-        { code: 'NV', rank: 30, name: 'Nevada' },
-        { code: 'WA', rank: 31, name: 'Washington' },
-        { code: 'RI', rank: 32, name: 'Rhode Island' },
-        { code: 'WI', rank: 33, name: 'Wisconsin' },
-        { code: 'MD', rank: 34, name: 'Maryland' },
-        { code: 'IL', rank: 35, name: 'Illinois' },
-        { code: 'CT', rank: 36, name: 'Connecticut' },
-        { code: 'NJ', rank: 37, name: 'New Jersey' },
-        { code: 'VA', rank: 38, name: 'Virginia' },
-        { code: 'CA', rank: 39, name: 'California' },
-        { code: 'AK', rank: 40, name: 'Alaska' },
-        { code: 'VT', rank: 41, name: 'Vermont' },
-        { code: 'NC', code_alt: 'NC', rank: 42, name: 'North Carolina' },
-        { code: 'CO', rank: 43, name: 'Colorado' },
-        { code: 'OR', rank: 44, name: 'Oregon' },
-        { code: 'NY', rank: 45, name: 'New York' },
-        { code: 'AZ', rank: 46, name: 'Arizona' },
-        { code: 'MN', rank: 47, name: 'Minnesota' },
-        { code: 'HI', rank: 48, name: 'Hawaii' },
-        { code: 'DC', rank: 49, name: 'District of Columbia' },
-        { code: 'MA', rank: 50, name: 'Massachusetts' }
+        { code: 'AL', rank: 10, name: 'Alabama', lat: 32.8066, lon: -86.7911 },
+        { code: 'AK', rank: 40, name: 'Alaska', lat: 61.3707, lon: -152.4044 },
+        { code: 'AZ', rank: 46, name: 'Arizona', lat: 33.7297, lon: -111.4312 },
+        { code: 'AR', rank: 24, name: 'Arkansas', lat: 34.9697, lon: -92.3731 },
+        { code: 'CA', rank: 39, name: 'California', lat: 36.1162, lon: -119.6815 },
+        { code: 'CO', rank: 43, name: 'Colorado', lat: 39.0598, lon: -105.3111 },
+        { code: 'CT', rank: 36, name: 'Connecticut', lat: 41.5978, lon: -72.7554 },
+        { code: 'DE', rank: 23, name: 'Delaware', lat: 39.3185, lon: -75.5071 },
+        { code: 'DC', rank: 49, name: 'District of Columbia', lat: 38.9103, lon: -77.0146 },
+        { code: 'FL', rank: 14, name: 'Florida', lat: 27.7663, lon: -81.6868 },
+        { code: 'GA', rank: 28, name: 'Georgia', lat: 33.0406, lon: -83.6431 },
+        { code: 'HI', rank: 48, name: 'Hawaii', lat: 21.0943, lon: -157.4983 },
+        { code: 'ID', rank: 33, name: 'Idaho', lat: 44.2405, lon: -114.4788 },
+        { code: 'IL', rank: 35, name: 'Illinois', lat: 40.3495, lon: -88.9861 },
+        { code: 'IN', rank: 2, name: 'Indiana', lat: 39.8494, lon: -86.2583 },
+        { code: 'IA', rank: 7, name: 'Iowa', lat: 42.0115, lon: -93.2105 },
+        { code: 'KS', rank: 5, name: 'Kansas', lat: 38.5266, lon: -96.7265 },
+        { code: 'KY', rank: 27, name: 'Kentucky', lat: 37.6681, lon: -84.6701 },
+        { code: 'LA', rank: 16, name: 'Louisiana', lat: 31.1695, lon: -91.8678 },
+        { code: 'ME', rank: 13, name: 'Maine', lat: 44.6939, lon: -69.3819 },
+        { code: 'MD', rank: 34, name: 'Maryland', lat: 39.0639, lon: -76.8021 },
+        { code: 'MA', rank: 50, name: 'Massachusetts', lat: 42.2302, lon: -71.5301 },
+        { code: 'MI', rank: 8, name: 'Michigan', lat: 43.3266, lon: -84.5361 },
+        { code: 'MN', rank: 47, name: 'Minnesota', lat: 45.6945, lon: -93.9002 },
+        { code: 'MS', rank: 17, name: 'Mississippi', lat: 32.7416, lon: -89.6787 },
+        { code: 'MO', rank: 3, name: 'Missouri', lat: 38.4561, lon: -92.2884 },
+        { code: 'MT', rank: 21, name: 'Montana', lat: 46.9219, lon: -110.4544 },
+        { code: 'NE', rank: 6, name: 'Nebraska', lat: 41.1254, lon: -98.2681 },
+        { code: 'NV', rank: 30, name: 'Nevada', lat: 38.3135, lon: -117.0554 },
+        { code: 'NH', rank: 4, name: 'New Hampshire', lat: 43.4525, lon: -71.5639 },
+        { code: 'NJ', rank: 37, name: 'New Jersey', lat: 40.2989, lon: -74.5210 },
+        { code: 'NM', rank: 20, name: 'New Mexico', lat: 34.8405, lon: -106.2485 },
+        { code: 'NY', rank: 45, name: 'New York', lat: 42.1657, lon: -74.9481 },
+        { code: 'NC', rank: 42, name: 'North Carolina', lat: 35.6301, lon: -79.8064 },
+        { code: 'ND', rank: 25, name: 'North Dakota', lat: 47.5289, lon: -99.7840 },
+        { code: 'OH', rank: 1, name: 'Ohio', lat: 40.3888, lon: -82.7649 },
+        { code: 'OK', rank: 9, name: 'Oklahoma', lat: 35.5653, lon: -96.9289 },
+        { code: 'OR', rank: 44, name: 'Oregon', lat: 44.5720, lon: -122.0709 },
+        { code: 'PA', rank: 22, name: 'Pennsylvania', lat: 40.5908, lon: -77.2098 },
+        { code: 'RI', rank: 32, name: 'Rhode Island', lat: 41.6809, lon: -71.5118 },
+        { code: 'SC', rank: 11, name: 'South Carolina', lat: 33.8569, lon: -80.9450 },
+        { code: 'SD', rank: 19, name: 'South Dakota', lat: 44.2998, lon: -99.4388 },
+        { code: 'TN', rank: 18, name: 'Tennessee', lat: 35.7478, lon: -86.6923 },
+        { code: 'TX', rank: 26, name: 'Texas', lat: 31.0545, lon: -97.5635 },
+        { code: 'UT', rank: 29, name: 'Utah', lat: 40.1500, lon: -111.8624 },
+        { code: 'VT', rank: 41, name: 'Vermont', lat: 44.0459, lon: -72.7107 },
+        { code: 'VA', rank: 38, name: 'Virginia', lat: 37.7693, lon: -78.1700 },
+        { code: 'WA', rank: 31, name: 'Washington', lat: 47.4009, lon: -121.4905 },
+        { code: 'WV', rank: 15, name: 'West Virginia', lat: 38.4912, lon: -80.9545 },
+        { code: 'WI', rank: 33, name: 'Wisconsin', lat: 44.2685, lon: -89.6165 },
+        { code: 'WY', rank: 12, name: 'Wyoming', lat: 42.7560, lon: -107.3025 }
     ];
 
-    // 2. Prepare arrays for Plotly mapping
+    // Prepare arrays for Plotly mapping layers
     const locations = statesData.map(d => d.code);
     const ranks = statesData.map(d => d.rank);
     const textLabels = statesData.map(d => `${d.name}<br>Rank: #${d.rank}`);
 
-    // 3. Define the Plotly visualization configuration
-    const data = [{
+    // Layer 1: The colored choropleth map
+    const mapLayer = {
         type: 'choropleth',
         locationmode: 'USA-states',
         locations: locations,
         z: ranks,
         text: textLabels,
         hoverinfo: 'text',
-        // Red (Highest Risk/Rank 1) -> White -> Blue (Lowest Risk/Rank 50)
         colorscale: [
-            [0.0, '#b30000'], // Deep Red
+            [0.0, '#b30000'], // Deep Red (Rank 1 / Highest Risk)
             [0.5, '#ffffff'], // Pure White
-            [1.0, '#002868']  // Deep Blue
+            [1.0, '#002868']  // Deep Blue (Rank 50 / Lowest Risk)
         ],
         colorbar: {
-            title: '',
+            orientation: 'h',      // Places the legend horizontally
+            x: 0.5,
+            xanchor: 'center',
+            y: 0.94,               // Positions it directly underneath the title
+            yanchor: 'top',
+            thickness: 15,
+            len: 0.5,
             tickvals: [1, 50],
             ticktext: ['Highest Risk', 'Lowest Risk'],
-            thickness: 20,
-            len: 0.8
+            title: ''
         },
         marker: {
             line: {
@@ -132,14 +137,26 @@
                 width: 1
             }
         }
-    }];
+    };
 
-    // Add state abbreviation text directly on top of the map for clean aesthetics
-    const annotations = statesData.map(d => {
-        // Simple positioning helper (Plotly handles standard US state centers natively via coordinates if needed, 
-        // but it is cleaner to let Plotly draw labels or rely on clear hovering/tooltips for flawless layouts)
-        return null; 
-    }).filter(a => a !== null);
+    // Layer 2: Visual overlay layer to print the Rank number directly onto each state
+    const textLayer = {
+        type: 'scattergeo',
+        locationmode: 'USA-states',
+        lon: statesData.map(d => d.lon),
+        lat: statesData.map(d => d.lat),
+        // Renders just the naked ranking integer string (e.g. "1") on the map
+        text: statesData.map(d => `${d.rank}`),
+        mode: 'text',
+        hoverinfo: 'skip',
+        textfont: {
+            family: 'Arial, sans-serif',
+            size: 11,
+            weight: 'bold',
+            // Smart conditional color formatting so text remains visible over dark blues & reds
+            color: statesData.map(d => (d.rank <= 10 || d.rank >= 38) ? 'white' : '#222222')
+        }
+    };
 
     const layout = {
         title: {
@@ -149,7 +166,9 @@
                 weight: 'bold',
                 family: 'Arial, sans-serif'
             },
-            y: 0.95
+            y: 0.97,
+            x: 0.5,
+            xanchor: 'center'
         },
         geo: {
             scope: 'usa',
@@ -157,14 +176,15 @@
                 type: 'albers usa'
             },
             lakecolor: '#ffffff',
-            showlakes: true
+            showlakes: true,
+            bgcolor: '#ffffff'
         },
-        margin: { top: 60, bottom: 20, left: 20, right: 20 },
+        margin: { top: 80, bottom: 10, left: 10, right: 10 },
         padding: 0
     };
 
-    // 4. Render the interactive chart
-    Plotly.newPlot('map', data, layout, { responsive: true, displayModeBar: false });
+    // Render both layers together
+    Plotly.newPlot('map', [mapLayer, textLayer], layout, { responsive: true, displayModeBar: false });
 </script>
 
 </body>
